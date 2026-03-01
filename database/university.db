@@ -1,0 +1,41 @@
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+
+// Create a new database file
+const dbPath = path.resolve(__dirname, 'university.db');
+const db = new sqlite3.Database(dbPath, (err) => {
+    if (err) {
+        console.error('Error creating database:', err.message);
+    } else {
+        console.log('Database created successfully.');
+    }
+});
+
+// Create the courses table
+const createTableSQL = `
+    CREATE TABLE IF NOT EXISTS courses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        courseCode TEXT NOT NULL,
+        title TEXT NOT NULL,
+        credits INTEGER NOT NULL,
+        description TEXT,
+        semester TEXT NOT NULL
+    )
+`;
+
+db.run(createTableSQL, (err) => {
+    if (err) {
+        console.error('Error creating table:', err.message);
+    } else {
+        console.log('Courses table created successfully.');
+    }
+});
+
+// Close the database connection
+db.close((err) => {
+    if (err) {
+        console.error('Error closing database:', err.message);
+    } else {
+        console.log('Database connection closed.');
+    }
+});
